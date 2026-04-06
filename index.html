@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🚀 Core PHP · SEO · Performance · Ranking Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #06080f;
+  --surface: #0d1117;
+  --surface2: #111827;
+  --border: #1e2638;
+  --border2: #273044;
+  --accent: #00e5ff;
+  --accent2: #7c3aed;
+  --accent3: #f59e0b;
+  --accent4: #10b981;
+  --accent5: #f43f5e;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --muted2: #94a3b8;
+  --radius: 12px;
+  --font: 'Space Grotesk', sans-serif;
+  --mono: 'Fira Code', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;padding-bottom:80px;overflow-x:hidden}
+
+/* NOISE OVERLAY */
+body::before{content:'';position:fixed;inset:0;opacity:.018;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px;
+}
+
+/* HEADER */
+header{
+  position:relative;overflow:hidden;
+  padding:52px 24px 40px;text-align:center;
+  background:linear-gradient(160deg,#07091a 0%,#0d1117 60%,#070d1a 100%);
+  border-bottom:1px solid var(--border);
+}
+header::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(0,229,255,.07) 0%,transparent 70%),
+             radial-gradient(ellipse 50% 50% at 80% 80%,rgba(124,58,237,.05) 0%,transparent 60%);
+  pointer-events:none;
+}
+.header-tag{
+  display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;
+  color:var(--accent);border:1px solid rgba(0,229,255,.25);border-radius:99px;
+  padding:4px 14px;margin-bottom:18px;text-transform:uppercase;
+  background:rgba(0,229,255,.04);position:relative;z-index:1;
+}
+header h1{
+  font-size:clamp(1.8rem,5vw,3.2rem);font-weight:700;letter-spacing:-1.5px;
+  line-height:1.1;position:relative;z-index:1;
+  background:linear-gradient(110deg,#fff 30%,rgba(0,229,255,.9) 70%,#7c3aed);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+header p{
+  color:var(--muted2);font-size:.9rem;margin-top:12px;position:relative;z-index:1;
+  font-family:var(--mono);max-width:560px;margin-left:auto;margin-right:auto;
+}
+.header-meta{
+  display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1;
+}
+.header-meta span{
+  font-size:.75rem;font-family:var(--mono);color:var(--muted);
+  background:rgba(255,255,255,.04);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 10px;
+}
+
+/* STICKY PROGRESS */
+.sticky-bar{
+  position:sticky;top:0;z-index:200;
+  background:rgba(6,8,15,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:12px 20px;display:flex;align-items:center;gap:14px;
+}
+.progress-track{flex:1;height:5px;background:var(--border);border-radius:99px;overflow:hidden;}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .4s ease;}
+.progress-label{font-family:var(--mono);font-size:.78rem;color:var(--accent);white-space:nowrap;min-width:88px;text-align:right;}
+.btn-reset{background:transparent;border:1px solid var(--border2);color:var(--muted);
+  font-family:var(--mono);font-size:.7rem;padding:5px 11px;border-radius:6px;cursor:pointer;transition:all .2s;}
+.btn-reset:hover{border-color:var(--accent5);color:var(--accent5);}
+
+/* MAIN */
+main{max-width:920px;margin:0 auto;padding:32px 16px 0;}
+
+/* SECTIONS */
+.section{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);margin-bottom:16px;overflow:hidden;
+  transition:border-color .3s,box-shadow .3s;
+}
+.section.open{border-color:var(--border2);box-shadow:0 4px 32px rgba(0,0,0,.35);}
+.section-head{
+  display:flex;align-items:center;gap:12px;padding:16px 18px;
+  cursor:pointer;user-select:none;background:var(--surface2);
+  transition:background .2s;
+}
+.section-head:hover{background:#141c2c;}
+.s-icon{font-size:1.25rem;flex-shrink:0;width:32px;text-align:center;}
+.s-title{font-size:.98rem;font-weight:600;flex:1;letter-spacing:-.2px;}
+.s-badge{
+  font-family:var(--mono);font-size:.7rem;
+  background:var(--border);color:var(--muted);
+  padding:3px 9px;border-radius:99px;white-space:nowrap;transition:all .3s;
+}
+.s-badge.done{background:rgba(16,185,129,.15);color:var(--accent4);}
+.s-chev{color:var(--muted);font-size:.8rem;transition:transform .3s;}
+.section.open .s-chev{transform:rotate(180deg);}
+.section-body{display:none;padding:4px 0 12px;}
+.section.open .section-body{display:block;}
+
+/* COLOR STRIPES PER SECTION */
+.section[data-cat="deploy"] .section-head{border-left:3px solid #00e5ff;}
+.section[data-cat="perf"] .section-head{border-left:3px solid #f59e0b;}
+.section[data-cat="seo"] .section-head{border-left:3px solid #7c3aed;}
+.section[data-cat="onpage"] .section-head{border-left:3px solid #10b981;}
+.section[data-cat="technical"] .section-head{border-left:3px solid #f43f5e;}
+.section[data-cat="offpage"] .section-head{border-left:3px solid #fb923c;}
+.section[data-cat="local"] .section-head{border-left:3px solid #06b6d4;}
+.section[data-cat="security"] .section-head{border-left:3px solid #a855f7;}
+.section[data-cat="rank"] .section-head{border-left:3px solid #84cc16;}
+.section[data-cat="monitor"] .section-head{border-left:3px solid #ec4899;}
+
+/* CHECK ITEMS */
+.check-item{
+  padding:10px 18px 10px 18px;
+  border-bottom:1px solid rgba(30,38,56,.5);
+  transition:background .15s;cursor:pointer;
+}
+.check-item:last-child{border-bottom:none;}
+.check-item:hover{background:rgba(255,255,255,.025);}
+.check-item.checked{background:rgba(16,185,129,.05);}
+.check-main{display:flex;align-items:flex-start;gap:10px;}
+.check-main input[type=checkbox]{display:none;}
+.custom-cb{
+  width:18px;height:18px;flex-shrink:0;margin-top:2px;
+  border:1.5px solid var(--border2);border-radius:5px;
+  background:var(--surface);transition:all .2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.check-item.checked .custom-cb{
+  background:var(--accent4);border-color:var(--accent4);
+}
+.check-item.checked .custom-cb::after{content:'✓';color:#000;font-size:.65rem;font-weight:700;}
+.check-label{font-size:.87rem;line-height:1.5;flex:1;transition:opacity .2s;}
+.check-item.checked .check-label{opacity:.45;text-decoration:line-through;text-decoration-color:rgba(255,255,255,.2);}
+.check-label code{font-family:var(--mono);font-size:.78rem;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px;color:#93c5fd;}
+.check-label strong{color:#fff;font-weight:600;}
+.check-label .tag{
+  font-size:.65rem;font-family:var(--mono);padding:2px 7px;border-radius:4px;
+  margin-left:6px;vertical-align:middle;font-weight:600;letter-spacing:.06em;
+}
+.tag-crit{background:rgba(244,63,94,.15);color:#f43f5e;border:1px solid rgba(244,63,94,.25);}
+.tag-imp{background:rgba(245,158,11,.12);color:#f59e0b;border:1px solid rgba(245,158,11,.25);}
+.tag-new{background:rgba(124,58,237,.15);color:#a78bfa;border:1px solid rgba(124,58,237,.3);}
+.tag-free{background:rgba(16,185,129,.12);color:#6ee7b7;border:1px solid rgba(16,185,129,.25);}
+
+/* INFO BUTTON + PANEL */
+.item-row{display:flex;align-items:flex-start;gap:8px;}
+.info-btn{
+  flex-shrink:0;margin-top:1px;background:transparent;
+  border:1px solid var(--border2);color:var(--muted);
+  font-size:.72rem;width:22px;height:22px;border-radius:5px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.info-btn:hover,.info-btn.open{background:rgba(0,229,255,.1);border-color:var(--accent);color:var(--accent);}
+.detail-panel{
+  display:none;margin:10px 18px 6px 28px;
+  background:#0a0f1a;border:1px solid var(--border2);border-radius:8px;
+  padding:14px 16px;font-size:.82rem;line-height:1.65;color:var(--muted2);
+}
+.detail-panel.open{display:block;}
+.detail-panel h4{color:var(--accent);font-size:.82rem;font-weight:600;margin-bottom:8px;font-family:var(--mono);}
+.detail-panel p{margin-bottom:8px;}
+.detail-panel pre{
+  background:#060a12;border:1px solid var(--border);border-radius:6px;
+  padding:10px 12px;font-family:var(--mono);font-size:.75rem;
+  color:#7dd3fc;overflow-x:auto;margin:8px 0;white-space:pre-wrap;word-break:break-all;
+}
+.detail-panel ul{padding-left:18px;margin:6px 0;}
+.detail-panel li{margin-bottom:4px;}
+.detail-panel .fix{
+  margin-top:10px;background:rgba(16,185,129,.07);border-left:3px solid var(--accent4);
+  border-radius:0 6px 6px 0;padding:8px 12px;font-size:.8rem;color:#6ee7b7;
+}
+.detail-panel .warn{
+  margin-top:10px;background:rgba(245,158,11,.07);border-left:3px solid var(--accent3);
+  border-radius:0 6px 6px 0;padding:8px 12px;font-size:.8rem;color:#fcd34d;
+}
+.detail-panel a{color:var(--accent);text-decoration:none;}
+.detail-panel a:hover{text-decoration:underline;}
+
+/* SUB LABEL */
+.sub-label{
+  padding:10px 18px 4px;font-size:.72rem;font-family:var(--mono);
+  text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
+  border-bottom:1px solid var(--border);
+}
+
+/* TIP BOX */
+.tip-box{
+  margin:4px 18px 8px;background:rgba(0,229,255,.04);
+  border:1px solid rgba(0,229,255,.15);border-radius:8px;
+  padding:10px 14px;font-size:.8rem;color:var(--muted2);
+}
+.tip-box strong{color:var(--accent);}
+
+/* TOOLS GRID */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:8px 18px;}
+.tool-card{
+  background:#0a0f1a;border:1px solid var(--border2);border-radius:8px;
+  padding:10px 12px;font-size:.8rem;
+}
+.tool-card .tool-name{font-weight:600;color:#fff;margin-bottom:3px;}
+.tool-card .tool-desc{color:var(--muted);font-size:.75rem;}
+.tool-card .tool-url{font-family:var(--mono);font-size:.7rem;color:var(--accent);margin-top:4px;}
+
+/* SUMMARY TABLE */
+.sum-table{width:100%;border-collapse:collapse;font-size:.82rem;}
+.sum-table th{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border2);
+  color:var(--muted);font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;}
+.sum-table td{padding:9px 14px;border-bottom:1px solid var(--border);}
+.sum-table tr:last-child td{border-bottom:none;}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--border2);margin-right:8px;transition:background .3s;}
+.status-dot.done{background:var(--accent4);}
+.status-dot.partial{background:var(--accent3);}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:32px 16px 16px;
+  color:var(--muted);font-size:.78rem;font-family:var(--mono);
+  border-top:1px solid var(--border);margin-top:32px;
+}
+footer strong{color:var(--muted2);}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px;}
+
+@media(max-width:600px){
+  .tools-grid{grid-template-columns:1fr;}
+  .header-meta{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">v2.0 · Core PHP + Any Website</div>
+  <h1>Deploy · Perform · SEO · Rank</h1>
+  <p>Complete pre/post-deployment checklist — performance tuning, on-page SEO,<br>technical SEO, off-page, local SEO & ranking strategy</p>
+  <div class="header-meta">
+    <span>🏗 Core PHP / Any Stack</span>
+    <span>📈 SEO &amp; Ranking Guide</span>
+    <span>⚡ Performance Fixes</span>
+    <span>🔒 Security Hardening</span>
+    <span>🛠 Tools Included</span>
+  </div>
+</header>
+
+<div class="sticky-bar">
+  <div class="progress-track"><div class="progress-fill" id="pFill"></div></div>
+  <div class="progress-label" id="pText">0 / 0</div>
+  <button class="btn-reset" onclick="resetAll()">↺ Reset</button>
+</div>
+
+<main>
+
+<!-- ============================================================ 1. DEPLOYMENT ============================================================ -->
+<div class="section" data-cat="deploy" data-sid="deploy">
+  <div class="section-head" onclick="toggleSec(this)">
+    <div class="s-icon">🚀</div>
+    <div class="s-title">Deployment Checklist — Core PHP / Any Website</div>
+    <div class="s-badge" id="badge-deploy">0 / 0</div>
+    <div class="s-chev">▾</div>
+  </div>
+  <div class="section-body">
+
+    <div class="sub-label">Server & Environment</div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>PHP version ≥ 8.1</strong> confirmed on server <span class="tag tag-crit">CRITICAL</span></span></div></div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Set <strong>display_errors = Off</strong> in php.ini (production) <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Fix display_errors</h4><p>In <code>php.ini</code> or <code>.htaccess</code>:</p><pre>; php.ini
+display_errors = Off
+log_errors = On
+error_log = /var/log/php_errors.log
+
+# OR in .htaccess
+php_flag display_errors off</pre><div class="fix">✓ Verify: Visit a page that should error — users must NOT see raw PHP errors.</div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Config file (<code>config.php</code> / <code>.env</code>) is <strong>outside public root</strong> or blocked via <code>.htaccess</code> <span class="tag tag-crit">CRITICAL</span></span></div></div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>HTTPS enabled</strong> with valid SSL certificate (Let's Encrypt or paid) <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Force HTTPS in .htaccess</h4><pre>RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]</pre><p>Get free SSL: <a href="https://letsencrypt.org" target="_blank">letsencrypt.org</a> — most cPanel hosts have "AutoSSL".</p><div class="fix">✓ Test at: <a href="https://www.ssllabs.com/ssltest/" target="_blank">ssllabs.com/ssltest</a> — aim for A+ rating.</div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Database credentials use a <strong>dedicated DB user</strong> with minimum required permissions (not root)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><code>.htaccess</code> blocks access to sensitive directories (<code>/vendor</code>, <code>/.git</code>, <code>/.env</code>)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">File permissions set correctly: <strong>755 for dirs, 644 for files</strong>, writable folders 775</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Custom <strong>404 and 500 error pages</strong> configured</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Cron jobs</strong> configured and tested (for scheduled tasks, cleanup, etc.)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">All forms tested: contact, login, register, search — on production <span class="tag tag-imp">IMPORTANT</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Email delivery tested (SMTP / Mailgun / SendGrid configured)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Database backups automated and tested (daily at minimum)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Cross-browser test: Chrome, Firefox, Safari, Edge</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Mobile responsiveness verified on real devices / BrowserStack</span></div></div>
+  </div>
+</div>
+
+<!-- ============================================================ 2. PERFORMANCE ============================================================ -->
+<div class="section" data-cat="perf" data-sid="perf">
+  <div class="section-head" onclick="toggleSec(this)">
+    <div class="s-icon">⚡</div>
+    <div class="s-title">Performance Optimization — Diagnose, Fix & Improve</div>
+    <div class="s-badge" id="badge-perf">0 / 0</div>
+    <div class="s-chev">▾</div>
+  </div>
+  <div class="section-body">
+
+    <div class="sub-label">Diagnosis Tools</div>
+    <div class="tip-box"><strong>🔎 Measure first:</strong> Run your site through these tools before and after each fix to track improvement.</div>
+    <div class="tools-grid">
+      <div class="tool-card"><div class="tool-name">Google PageSpeed</div><div class="tool-desc">Core Web Vitals, LCP, FID, CLS scores</div><div class="tool-url">pagespeed.web.dev</div></div>
+      <div class="tool-card"><div class="tool-name">GTmetrix</div><div class="tool-desc">Waterfall, page size, caching analysis</div><div class="tool-url">gtmetrix.com</div></div>
+      <div class="tool-card"><div class="tool-name">WebPageTest</div><div class="tool-desc">Real-device testing, TTFB, filmstrip</div><div class="tool-url">webpagetest.org</div></div>
+      <div class="tool-card"><div class="tool-name">Lighthouse (Chrome)</div><div class="tool-desc">DevTools → Lighthouse → full audit</div><div class="tool-url">Built into Chrome</div></div>
+    </div>
+
+    <div class="sub-label">PHP / Server Performance</div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>OPcache enabled</strong> — caches compiled PHP bytecode <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Enable OPcache in php.ini</h4><pre>opcache.enable=1
+opcache.enable_cli=1
+opcache.memory_consumption=256
+opcache.interned_strings_buffer=16
+opcache.max_accelerated_files=10000
+opcache.validate_timestamps=0  ; set 1 in dev
+opcache.save_comments=1</pre><div class="fix">✓ Verify with <code>phpinfo()</code> — look for "Opcode Caching: Up and Running".</div><div class="warn">⚠ After code deploys, clear OPcache: <code>opcache_reset()</code> or restart PHP-FPM.</div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Database query optimization</strong> — add indexes, avoid N+1 queries <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Common DB Fixes</h4><pre>-- Add index on frequently filtered columns
+ALTER TABLE users ADD INDEX idx_email (email);
+ALTER TABLE posts ADD INDEX idx_status_created (status, created_at);
+
+-- Check slow queries (MySQL)
+SET GLOBAL slow_query_log = 'ON';
+SET GLOBAL long_query_time = 1;
+-- Then run: EXPLAIN SELECT * FROM your_table WHERE ...</pre><ul><li>Use <code>EXPLAIN</code> before every heavy query</li><li>Avoid <code>SELECT *</code> — select only needed columns</li><li>Use JOINs instead of nested queries where possible</li><li>Cache query results in PHP (APCu, Redis, files)</li></ul><div class="fix">✓ Tools: MySQL Workbench, phpMyAdmin query analyzer, Percona Toolkit.</div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Output caching</strong> for pages that don't change often (file cache, APCu, Redis/Memcached) <span class="tag tag-imp">IMPORTANT</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Simple PHP File Cache</h4><pre>function getCachedPage($key, $ttl = 3600) {
+  $file = sys_get_temp_dir() . '/cache_' . md5($key) . '.html';
+  if (file_exists($file) && (time() - filemtime($file)) < $ttl) {
+    return file_get_contents($file);
+  }
+  return false;
+}
+function setCachedPage($key, $html) {
+  $file = sys_get_temp_dir() . '/cache_' . md5($key) . '.html';
+  file_put_contents($file, $html);
+}</pre><p>For high traffic: use <strong>Redis</strong> (Predis library) or <strong>Memcached</strong>.</p></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Use <strong>PHP-FPM</strong> instead of mod_php (much faster, especially on Nginx)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Enable <strong>Gzip/Brotli compression</strong> for HTML, CSS, JS responses</span></div></div>
+
+    <div class="sub-label">Images</div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Compress all images</strong> — use WebP format, run through squoosh/tinypng <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Image Optimization Strategy</h4><ul><li>Convert PNG/JPG → <strong>WebP</strong> (30-50% smaller): <a href="https://squoosh.app" target="_blank">squoosh.app</a></li><li>Bulk compress: <a href="https://tinypng.com" target="_blank">tinypng.com</a></li><li>PHP GD/ImageMagick for server-side resize</li><li>Never upload images larger than needed for display</li></ul><pre>&lt;!-- Use picture tag for WebP with fallback --&gt;
+&lt;picture&gt;
+  &lt;source srcset="image.webp" type="image/webp"&gt;
+  &lt;img src="image.jpg" alt="Description" width="800" height="600"&gt;
+&lt;/picture&gt;</pre><div class="fix">✓ Target: hero images &lt; 200KB, thumbnails &lt; 50KB.</div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Add <strong>width and height attributes</strong> to all <code>&lt;img&gt;</code> tags (prevents CLS layout shift) <span class="tag tag-imp">IMPORTANT</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Use <strong>lazy loading</strong>: <code>&lt;img loading="lazy"&gt;</code> for below-fold images</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Serve images from <strong>CDN</strong> (Cloudflare, BunnyCDN, AWS CloudFront) <span class="tag tag-imp">IMPORTANT</span></span></div></div>
+
+    <div class="sub-label">CSS / JS / Assets</div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Minify CSS and JS</strong> — remove whitespace, comments in production <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Minification Options</h4><ul><li><strong>Online:</strong> <a href="https://cssminifier.com" target="_blank">cssminifier.com</a>, <a href="https://javascript-minifier.com" target="_blank">javascript-minifier.com</a></li><li><strong>Build tool:</strong> Webpack, Vite, Parcel, Gulp</li><li><strong>.htaccess rewrite:</strong> serve <code>.min.css</code> / <code>.min.js</code> in prod</li></ul><pre># .htaccess — serve pre-minified files
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^(.+)\.css$ $1.min.css [L]</pre></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Combine CSS/JS files</strong> to reduce HTTP requests (or use HTTP/2 which handles many requests fine)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Add <strong>version query string</strong> to assets for cache busting: <code>style.css?v=1.2.3</code></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Move <strong>JS to bottom</strong> of body, or use <code>defer</code>/<code>async</code> attributes — don't block rendering</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Remove <strong>unused CSS</strong> — tools: PurgeCSS, UnCSS</span></div></div>
+
+    <div class="sub-label">Caching Headers</div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Configure <strong>browser caching headers</strong> for static assets <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>.htaccess Browser Cache</h4><pre>&lt;IfModule mod_expires.c&gt;
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png  "access plus 1 year"
+  ExpiresByType text/css   "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+&lt;/IfModule&gt;</pre><div class="fix">✓ Verify with GTmetrix "Add Expires headers" — should show 0 warnings after.</div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Enable <strong>Cloudflare or Nginx page caching</strong> for anonymous visitors</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Target <strong>LCP &lt; 2.5s, CLS &lt; 0.1, FID &lt; 100ms</strong> (Core Web Vitals) <span class="tag tag-crit">CRITICAL</span></span></div></div>
+
+    <div class="sub-label">Fonts</div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Use <strong>font-display: swap</strong> to prevent invisible text during font load</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Self-host Google Fonts instead of loading from Google CDN (reduces DNS lookup)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Use only 2–3 font weights maximum — every extra weight adds load time</span></div></div>
+  </div>
+</div>
+
+<!-- ============================================================ 3. ON-PAGE SEO ============================================================ -->
+<div class="section" data-cat="onpage" data-sid="onpage">
+  <div class="section-head" onclick="toggleSec(this)">
+    <div class="s-icon">📝</div>
+    <div class="s-title">On-Page SEO — Content & HTML Optimization</div>
+    <div class="s-badge" id="badge-onpage">0 / 0</div>
+    <div class="s-chev">▾</div>
+  </div>
+  <div class="section-body">
+    <div class="tip-box"><strong>💡 Golden rule:</strong> Every page should target ONE primary keyword. Write for humans first, then optimize for search engines.</div>
+
+    <div class="sub-label">Title & Meta Tags</div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Every page has a unique <strong>&lt;title&gt;</strong> tag — 50–60 characters, includes primary keyword <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Title Tag Formula</h4><pre>&lt;title&gt;Primary Keyword | Secondary Keyword | Brand Name&lt;/title&gt;
+&lt;!-- Examples: --&gt;
+&lt;title&gt;Buy Running Shoes Online | Best Deals | SportShop India&lt;/title&gt;
+&lt;title&gt;PHP Web Development Services in Mumbai | YourCompany&lt;/title&gt;</pre><ul><li>Put the primary keyword near the beginning</li><li>Keep between 50–60 characters (use <a href="https://www.sistrix.com/serp-snippet-generator/" target="_blank">SERP snippet tool</a>)</li><li>Never duplicate titles across pages</li><li>Make it compelling — it's your ad headline in Google</li></ul></div>
+    </div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Every page has a unique <strong>meta description</strong> — 150–160 chars, includes CTA <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Meta Description Formula</h4><pre>&lt;meta name="description" content="[Value proposition]. [Include keyword]. [Call to action]."&gt;
+
+&lt;!-- Good example: --&gt;
+&lt;meta name="description" content="Shop 500+ running shoes from top brands with free delivery across India. Find your perfect pair. Order now &amp; get 20% off!"&gt;</pre><div class="warn">⚠ Google may rewrite meta descriptions, but a good one still improves CTR significantly.</div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Set correct <strong>canonical URL</strong> on every page: <code>&lt;link rel="canonical" href="https://yourdomain.com/page"&gt;</code></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Add <strong>Open Graph tags</strong> for social sharing (Facebook, LinkedIn, WhatsApp) <span class="tag tag-imp">IMPORTANT</span></span></div></div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Add <strong>Twitter Card meta tags</strong></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Complete Social Meta Tags</h4><pre>&lt;!-- Open Graph --&gt;
+&lt;meta property="og:title" content="Page Title"&gt;
+&lt;meta property="og:description" content="Page description"&gt;
+&lt;meta property="og:image" content="https://yourdomain.com/og-image.jpg"&gt;
+&lt;meta property="og:url" content="https://yourdomain.com/page"&gt;
+&lt;meta property="og:type" content="website"&gt;
+&lt;meta property="og:site_name" content="Brand Name"&gt;
+
+&lt;!-- Twitter Card --&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;
+&lt;meta name="twitter:title" content="Page Title"&gt;
+&lt;meta name="twitter:description" content="Description"&gt;
+&lt;meta name="twitter:image" content="https://yourdomain.com/og-image.jpg"&gt;</pre><div class="fix">✓ Test at: <a href="https://developers.facebook.com/tools/debug/" target="_blank">Facebook Debugger</a> and <a href="https://cards-dev.twitter.com/validator" target="_blank">Twitter Card Validator</a></div></div>
+    </div>
+
+    <div class="sub-label">Headings & Content</div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">One <strong>&lt;h1&gt; per page</strong>, contains primary keyword, appears near top of content <span class="tag tag-crit">CRITICAL</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>H2/H3 headings</strong> used for content structure with relevant secondary keywords</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Primary keyword appears in first 100 words of body content <span class="tag tag-imp">IMPORTANT</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Use <strong>LSI keywords</strong> (related terms) naturally throughout content — not just the exact keyword</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Content is <strong>at least 600–800 words</strong> for informational pages, more for competitive topics</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">All <code>&lt;img&gt;</code> tags have <strong>descriptive alt text</strong> with keywords where natural <span class="tag tag-imp">IMPORTANT</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Internal links</strong> added — link to 2–5 related pages from each page using anchor text</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">No <strong>keyword stuffing</strong> — keyword density stays natural (around 1–2%)</span></div></div>
+
+    <div class="sub-label">URLs</div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">URLs are <strong>short, clean, lowercase, hyphenated</strong>, no query strings for main pages <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Clean URLs via .htaccess</h4><pre>RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-zA-Z0-9-]+)/?$ index.php?slug=$1 [QSA,L]</pre><p><strong>Good URLs:</strong> <code>/web-development-mumbai</code><br><strong>Bad URLs:</strong> <code>/index.php?id=42&cat=3</code></p><ul><li>Include primary keyword in URL</li><li>Keep URLs short — aim for &lt; 5 words</li><li>Use hyphens, never underscores</li></ul></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Trailing slash consistent across all URLs — pick one style and 301 redirect the other</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">WWW vs non-WWW canonical decided — 301 redirect from non-preferred to preferred</span></div></div>
+  </div>
+</div>
+
+<!-- ============================================================ 4. TECHNICAL SEO ============================================================ -->
+<div class="section" data-cat="technical" data-sid="technical">
+  <div class="section-head" onclick="toggleSec(this)">
+    <div class="s-icon">🔧</div>
+    <div class="s-title">Technical SEO — Crawlability, Indexing & Structure</div>
+    <div class="s-badge" id="badge-technical">0 / 0</div>
+    <div class="s-chev">▾</div>
+  </div>
+  <div class="section-body">
+
+    <div class="sub-label">Sitemap & Robots</div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>XML sitemap</strong> generated and submitted to Google Search Console <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Generate XML Sitemap in PHP</h4><pre>&lt;?php
+// sitemap.php — basic dynamic sitemap
+header('Content-Type: application/xml');
+echo '&lt;?xml version="1.0" encoding="UTF-8"?&gt;';
+echo '&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;';
+
+$pages = [
+  ['loc' => 'https://yourdomain.com/', 'priority' => '1.0', 'changefreq' => 'weekly'],
+  ['loc' => 'https://yourdomain.com/about', 'priority' => '0.8'],
+  // Add DB-driven pages from a query
+];
+foreach ($pages as $p) {
+  echo "&lt;url&gt;&lt;loc&gt;{$p['loc']}&lt;/loc&gt;&lt;priority&gt;{$p['priority']}&lt;/priority&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;/url&gt;";
+}
+echo '&lt;/urlset&gt;';</pre><p>Or use online tools: <a href="https://www.xml-sitemaps.com" target="_blank">xml-sitemaps.com</a></p><div class="fix">✓ Submit at: Google Search Console → Sitemaps → https://yourdomain.com/sitemap.xml</div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><code>robots.txt</code> configured correctly — blocks only what should be blocked <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>robots.txt Template</h4><pre># robots.txt — at yourdomain.com/robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /config/
+Disallow: /tmp/
+Disallow: /includes/
+Disallow: /?s=          # block search result pages
+Disallow: /cart          # block checkout if not needed
+
+Sitemap: https://yourdomain.com/sitemap.xml</pre><div class="warn">⚠ NEVER block CSS/JS files — Google needs them to render your pages.</div><div class="fix">✓ Test at: Google Search Console → URL Inspection → Test robots.txt</div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">HTML sitemap added for users (helps crawlers too) — link from footer</span></div></div>
+
+    <div class="sub-label">Google Search Console</div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Google Search Console</strong> verified and property set up <span class="tag tag-crit">CRITICAL</span> <span class="tag tag-free">FREE</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">XML sitemap submitted in GSC → check for indexed pages count</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Check GSC → Coverage report — fix any "Excluded", "Error" or "Valid with warning" pages</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Verify <strong>Core Web Vitals</strong> report in GSC — fix any "Poor" URLs first</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Check <strong>Mobile Usability</strong> report — fix any mobile errors</span></div></div>
+
+    <div class="sub-label">Structured Data / Schema</div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Add <strong>Schema.org JSON-LD</strong> structured data (Organization, Product, Article, FAQ) <span class="tag tag-imp">IMPORTANT</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Organization Schema Example</h4><pre>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Your Company Name",
+  "url": "https://yourdomain.com",
+  "logo": "https://yourdomain.com/logo.png",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+91-XXXXXXXXXX",
+    "contactType": "customer service",
+    "areaServed": "IN"
+  },
+  "sameAs": [
+    "https://www.facebook.com/yourpage",
+    "https://twitter.com/yourhandle"
+  ]
+}
+&lt;/script&gt;</pre><div class="fix">✓ Test at: <a href="https://search.google.com/test/rich-results" target="_blank">Google Rich Results Test</a></div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Add <strong>FAQ Schema</strong> on FAQ/support pages — enables rich results in SERPs</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Add <strong>Breadcrumb Schema</strong> for deep pages — improves SERP appearance</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">For e-commerce: add <strong>Product Schema</strong> with price, availability, rating</span></div></div>
+
+    <div class="sub-label">Crawl Health</div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Crawl site with <strong>Screaming Frog</strong> (free to 500 URLs) — fix 4xx, 5xx, redirect chains</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Fix all <strong>broken internal links</strong> (404s) — check monthly</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">No <strong>redirect chains</strong> — A → B → C should be A → C directly</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Pagination implemented correctly with <code>rel="next"</code>/<code>rel="prev"</code> or proper canonical</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Duplicate content handled — same content not accessible at multiple URLs</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Hreflang tags added if serving multiple languages or countries</span></div></div>
+
+    <div class="sub-label">Mobile & HTTPS</div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Site is <strong>100% mobile-friendly</strong> — test via Google Mobile-Friendly Test <span class="tag tag-crit">CRITICAL</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">All internal links use <strong>HTTPS</strong> — no mixed content warnings</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">HTTP → HTTPS redirects working for all pages (not just homepage)</span></div></div>
+  </div>
+</div>
+
+<!-- ============================================================ 5. SEO STRATEGY ============================================================ -->
+<div class="section" data-cat="seo" data-sid="seo">
+  <div class="section-head" onclick="toggleSec(this)">
+    <div class="s-icon">🎯</div>
+    <div class="s-title">SEO Strategy — Keyword Research & Content Planning</div>
+    <div class="s-badge" id="badge-seo">0 / 0</div>
+    <div class="s-chev">▾</div>
+  </div>
+  <div class="section-body">
+
+    <div class="sub-label">Keyword Research</div>
+    <div class="tools-grid">
+      <div class="tool-card"><div class="tool-name">Google Keyword Planner</div><div class="tool-desc">Free, official search volume data</div><div class="tool-url">ads.google.com/kw-planner</div></div>
+      <div class="tool-card"><div class="tool-name">Ubersuggest</div><div class="tool-desc">Free keyword ideas + difficulty</div><div class="tool-url">neilpatel.com/ubersuggest</div></div>
+      <div class="tool-card"><div class="tool-name">AnswerThePublic</div><div class="tool-desc">Question-based keyword ideas</div><div class="tool-url">answerthepublic.com</div></div>
+      <div class="tool-card"><div class="tool-name">Ahrefs / Semrush</div><div class="tool-desc">Professional keyword & competitor research</div><div class="tool-url">ahrefs.com / semrush.com</div></div>
+    </div>
+
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Primary keyword researched</strong> for each main page — check volume, difficulty, intent <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Keyword Selection Framework</h4><ul><li><strong>Volume:</strong> monthly search volume (use Keyword Planner)</li><li><strong>Difficulty:</strong> how hard to rank (KD score in Ahrefs/Ubersuggest)</li><li><strong>Intent:</strong> informational / navigational / transactional / commercial</li><li><strong>Relevance:</strong> will this traffic convert?</li></ul><p>For new sites: target <strong>long-tail keywords</strong> (3–5 words, lower competition) first. Example: "affordable PHP developer Mumbai" instead of "PHP developer".</p><div class="fix">✓ Sweet spot: 100–1000 monthly searches + low/medium difficulty for new sites.</div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Competitor keywords</strong> analyzed — what are top 3 competitors ranking for?</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Keyword mapped to pages — no two pages target the same keyword (<strong>keyword cannibalization</strong> avoided)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Search intent matched to content type — don't write a blog for a transactional keyword</span></div></div>
+
+    <div class="sub-label">Content Strategy</div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Content calendar</strong> planned — at least 2–4 blog posts/month for authority building</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Content covers <strong>E-E-A-T</strong>: Experience, Expertise, Authoritativeness, Trustworthiness <span class="tag tag-imp">IMPORTANT</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Blog/article pages use <strong>author bylines</strong> with author bios for E-E-A-T</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Old content <strong>regularly updated</strong> — add "Last Updated" date, refresh stats and info</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Topic cluster / pillar strategy</strong> — one long pillar page per topic, many cluster blogs linking to it</span></div></div>
+  </div>
+</div>
+
+<!-- ============================================================ 6. OFF-PAGE SEO ============================================================ -->
+<div class="section" data-cat="offpage" data-sid="offpage">
+  <div class="section-head" onclick="toggleSec(this)">
+    <div class="s-icon">🔗</div>
+    <div class="s-title">Off-Page SEO — Link Building & Authority</div>
+    <div class="s-badge" id="badge-offpage">0 / 0</div>
+    <div class="s-chev">▾</div>
+  </div>
+  <div class="section-body">
+    <div class="tip-box"><strong>💡 Key fact:</strong> Backlinks are still one of Google's top 3 ranking factors. One link from a high-authority site beats 100 low-quality links.</div>
+
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Submit site to high-quality <strong>business directories</strong> (Justdial, Sulekha, IndiaMART, Google My Business) <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Top Free Directories (India)</h4><ul><li>Google Business Profile (most important!)</li><li>Justdial.com</li><li>Sulekha.com</li><li>IndiaMART.com (for B2B)</li><li>Yelp.com (for global)</li><li>Clutch.co (for agencies)</li><li>Trustpilot.com</li></ul><div class="warn">⚠ Keep NAP (Name, Address, Phone) identical across all listings.</div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Guest posting</strong> on relevant blogs in your niche — include 1–2 links back to your site</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Broken link building</strong> — find broken links on other sites, offer your page as replacement</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Create <strong>shareable assets</strong> — infographics, tools, calculators that naturally attract links</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Get listed in <strong>industry-specific directories</strong> and association websites</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Monitor <strong>existing backlinks</strong> monthly with Ahrefs, Moz, or Google Search Console → Links</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Disavow toxic backlinks</strong> — use Google's Disavow Tool if you see spammy links pointing to your site</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Social profiles</strong> created and active — Facebook, LinkedIn, Twitter/X, Instagram (build brand signals)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Participate in <strong>forums & communities</strong> (Reddit, Quora) — add value first, link only where relevant</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Add your site to <strong>Crunchbase</strong> (for startups/agencies) — builds authority</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>PR / digital press</strong> — get mentioned in local news sites or tech publications</span></div></div>
+  </div>
+</div>
+
+<!-- ============================================================ 7. LOCAL SEO ============================================================ -->
+<div class="section" data-cat="local" data-sid="local">
+  <div class="section-head" onclick="toggleSec(this)">
+    <div class="s-icon">📍</div>
+    <div class="s-title">Local SEO — Rank in Google Maps & Local Searches</div>
+    <div class="s-badge" id="badge-local">0 / 0</div>
+    <div class="s-chev">▾</div>
+  </div>
+  <div class="section-body">
+
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Create and fully optimize <strong>Google Business Profile</strong> (GBP) <span class="tag tag-crit">CRITICAL</span> <span class="tag tag-free">FREE</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Google Business Profile Checklist</h4><ul><li>✅ Business name (exact match — no keyword stuffing)</li><li>✅ Correct primary category + additional categories</li><li>✅ Full address (must match website)</li><li>✅ Phone number (local number preferred)</li><li>✅ Website URL</li><li>✅ Business hours (and special hours for holidays)</li><li>✅ 10+ high-quality photos of business/products/team</li><li>✅ Description with keywords (750 chars)</li><li>✅ Services and products listed</li><li>✅ Post weekly Google Business updates</li><li>✅ Enable Q&A and answer common questions yourself</li></ul><div class="fix">✓ Verify listing — Google mails a postcard or calls for verification.</div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>NAP consistency</strong> — Name, Address, Phone identical everywhere online <span class="tag tag-crit">CRITICAL</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Reviews strategy</strong> — actively ask satisfied customers for Google reviews. Target 50+ reviews <span class="tag tag-imp">IMPORTANT</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Respond to all reviews</strong> — positive and negative — within 24–48 hours</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Add <strong>LocalBusiness Schema</strong> on website with address, phone, hours, geo-coordinates</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Location page</strong> on website with city/area name in title, H1, and content</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Embed <strong>Google Map</strong> on contact page</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Bing Places for Business set up (Bing has 6%+ market share) <span class="tag tag-free">FREE</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">For multiple locations: separate pages per location, not one page for all</span></div></div>
+  </div>
+</div>
+
+<!-- ============================================================ 8. SECURITY ============================================================ -->
+<div class="section" data-cat="security" data-sid="security">
+  <div class="section-head" onclick="toggleSec(this)">
+    <div class="s-icon">🔐</div>
+    <div class="s-title">Security Hardening — Core PHP & Web Server</div>
+    <div class="s-badge" id="badge-security">0 / 0</div>
+    <div class="s-chev">▾</div>
+  </div>
+  <div class="section-body">
+
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>SQL Injection protection</strong> — use PDO prepared statements everywhere <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Safe PDO Query Pattern</h4><pre>// ❌ VULNERABLE — NEVER DO THIS
+$sql = "SELECT * FROM users WHERE email = '$email'";
+
+// ✅ SAFE — Always use prepared statements
+$pdo = new PDO('mysql:host=localhost;dbname=mydb', $user, $pass);
+$stmt = $pdo->prepare("SELECT * FROM users WHERE email = :email");
+$stmt->execute([':email' => $email]);
+$user = $stmt->fetch(PDO::FETCH_ASSOC);</pre></div>
+    </div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>XSS protection</strong> — escape all output with <code>htmlspecialchars()</code> <span class="tag tag-crit">CRITICAL</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Output Escaping</h4><pre>// ❌ VULNERABLE
+echo $_GET['name'];
+
+// ✅ SAFE
+echo htmlspecialchars($_GET['name'], ENT_QUOTES, 'UTF-8');
+
+// Helper function
+function e($str) {
+  return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
+echo e($userInput);</pre></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>CSRF tokens</strong> on all forms that change data (login, register, update, delete) <span class="tag tag-crit">CRITICAL</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>File upload validation</strong> — check MIME type server-side, store outside web root, restrict extensions</span></div></div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Add <strong>Security HTTP Headers</strong> via .htaccess <span class="tag tag-imp">IMPORTANT</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>Security Headers in .htaccess</h4><pre>&lt;IfModule mod_headers.c&gt;
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://trusted.cdn.com;"
+&lt;/IfModule&gt;</pre><div class="fix">✓ Test at: <a href="https://securityheaders.com" target="_blank">securityheaders.com</a> — aim for A or A+.</div></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Passwords hashed</strong> with <code>password_hash(PASSWORD_BCRYPT)</code>, verified with <code>password_verify()</code></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Rate limiting</strong> on login forms — block after 5 failed attempts (IP-based or CAPTCHA)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Hide server info — <code>ServerTokens Prod</code> in Apache, <code>server_tokens off</code> in Nginx</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Admin panel at non-obvious URL (not <code>/admin</code>) with IP whitelist</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Run <strong>security scan</strong> — Sucuri SiteCheck, OWASP ZAP, or WPScan (for WordPress) <span class="tag tag-free">FREE</span></span></div></div>
+  </div>
+</div>
+
+<!-- ============================================================ 9. RANKING STRATEGY ============================================================ -->
+<div class="section" data-cat="rank" data-sid="rank">
+  <div class="section-head" onclick="toggleSec(this)">
+    <div class="s-icon">📈</div>
+    <div class="s-title">Ranking Strategy — How to Climb to Page 1</div>
+    <div class="s-badge" id="badge-rank">0 / 0</div>
+    <div class="s-chev">▾</div>
+  </div>
+  <div class="section-body">
+    <div class="tip-box"><strong>⏱ Timeline reality:</strong> New sites typically take 3–6 months to see significant ranking. Be consistent — SEO is a marathon, not a sprint.</div>
+
+    <div class="sub-label">Month 1–2: Foundation</div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">All technical SEO completed (sitemap, robots, schema, speed, mobile) <span class="tag tag-crit">CRITICAL</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Google Search Console + Google Analytics 4 both set up and tracking <span class="tag tag-crit">CRITICAL</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">All main service/product pages have proper on-page SEO</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Site manually submitted to Google via <strong>URL Inspection → Request Indexing</strong> in GSC</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Get first 10–20 quality backlinks (business directories, relevant mentions)</span></div></div>
+
+    <div class="sub-label">Month 2–4: Content & Authority</div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Publish 2–4 SEO-optimized blog posts per month consistently <span class="tag tag-imp">IMPORTANT</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Build 5–10 quality backlinks per month (guest posts, PR, resource links)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Share every blog post on social media + email newsletter (drives initial traffic & signals)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Answer questions on Quora/Reddit in your niche — builds brand + occasional traffic</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Monitor GSC weekly — what queries showing impressions? Optimize those pages further</span></div></div>
+
+    <div class="sub-label">Month 4–6: Optimization & Scale</div>
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>CTR optimization</strong> — pages ranking in positions 5–20 but with low CTR: improve title/description</span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>CTR Improvement Strategy</h4><ul><li>GSC → Performance → sort by Position → filter positions 5–15</li><li>Find pages with high impressions but low CTR (&lt; 3%)</li><li>Rewrite title tags — add power words, numbers, brackets: "10 Best...", "[2026 Guide]"</li><li>Improve meta descriptions — add specific benefits, CTAs</li><li>Wait 2–4 weeks then compare CTR</li></ul></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Consolidate thin content</strong> — merge weak pages or beef them up to 1000+ words</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Target <strong>featured snippet</strong> opportunities — answer specific questions directly in content (Question → concise answer in first paragraph)</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Implement <strong>Core Web Vitals</strong> improvements — every 0.1s matters for rankings</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Track rankings weekly with free tools: <strong>Google Search Console</strong>, SERPWatcher, or Mangools</span></div></div>
+
+    <div class="sub-label">Advanced Ranking Signals</div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Dwell time</strong> improvement — add video, images, interactive elements to keep users on page longer</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Reduce <strong>bounce rate</strong> — clear CTA above fold, fast load, relevant content match</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Add <strong>related posts / you may also like</strong> section — improves internal linking & reduces bounce</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Build <strong>brand search volume</strong> — Google tracks branded searches as a trust signal</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Consider <strong>Google Ads</strong> for new sites — boosts visibility while organic SEO builds up</span></div></div>
+  </div>
+</div>
+
+<!-- ============================================================ 10. ANALYTICS & MONITORING ============================================================ -->
+<div class="section" data-cat="monitor" data-sid="monitor">
+  <div class="section-head" onclick="toggleSec(this)">
+    <div class="s-icon">📊</div>
+    <div class="s-title">Analytics, Tracking & Ongoing Monitoring</div>
+    <div class="s-badge" id="badge-monitor">0 / 0</div>
+    <div class="s-chev">▾</div>
+  </div>
+  <div class="section-body">
+
+    <div class="check-item" onclick="tog(this)">
+      <div class="item-row">
+        <div class="check-main" style="flex:1"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Google Analytics 4</strong> (GA4) installed and tracking pageviews, events, conversions <span class="tag tag-crit">CRITICAL</span> <span class="tag tag-free">FREE</span></span></div>
+        <button class="info-btn" onclick="togDetail(event,this)">ⓘ</button>
+      </div>
+      <div class="detail-panel"><h4>GA4 Setup Checklist</h4><pre>&lt;!-- Add in &lt;head&gt; of every page --&gt;
+&lt;script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"&gt;&lt;/script&gt;
+&lt;script&gt;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+&lt;/script&gt;</pre><ul><li>Set up Conversion Events (form submission, purchase, signup)</li><li>Enable Google Signals for cross-device tracking</li><li>Link GA4 to Google Search Console</li><li>Set up custom dimensions if needed</li></ul></div>
+    </div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Uptime monitoring</strong> configured — UptimeRobot (free), Pingdom, or Better Uptime <span class="tag tag-free">FREE</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label"><strong>Error logging</strong> active — log PHP errors to file, check weekly</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Set up <strong>Google Search Console alerts</strong> — email notifications for manual actions or indexing issues</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">SSL certificate <strong>expiry monitoring</strong> — set calendar reminder 30 days before expiry</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Monthly <strong>SEO audit</strong> routine: check GSC coverage, Core Web Vitals, new 404s, backlink growth</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Set up <strong>Hotjar / Microsoft Clarity</strong> (free) for heatmaps and session recordings <span class="tag tag-free">FREE</span></span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Track <strong>keyword positions</strong> weekly — use GSC or a rank tracking tool</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">Review <strong>GA4 → Acquisition → Search Console</strong> monthly — identify top performing queries</span></div></div>
+    <div class="check-item" onclick="tog(this)"><div class="check-main"><input type="checkbox"><div class="custom-cb"></div><span class="check-label">A/B test important pages — headlines, CTAs, layouts — using Google Optimize or VWO</span></div></div>
+  </div>
+</div>
+
+<!-- ============================================================ SUMMARY ============================================================ -->
+<div class="section" data-cat="summary" data-sid="summary">
+  <div class="section-head" onclick="toggleSec(this)">
+    <div class="s-icon">🧾</div>
+    <div class="s-title">Summary Dashboard</div>
+    <div class="s-badge" id="badge-summary"></div>
+    <div class="s-chev">▾</div>
+  </div>
+  <div class="section-body" style="padding:16px;">
+    <table class="sum-table" id="sumTable">
+      <thead><tr><th>Category</th><th>Progress</th><th>Status</th><th>Focus Area</th></tr></thead>
+      <tbody>
+        <tr><td><span class="status-dot" id="dot-deploy"></span>Deployment</td><td id="p-deploy">—</td><td id="s-deploy">—</td><td>Server, Config, Tests</td></tr>
+        <tr><td><span class="status-dot" id="dot-perf"></span>Performance</td><td id="p-perf">—</td><td id="s-perf">—</td><td>Speed, Images, Caching</td></tr>
+        <tr><td><span class="status-dot" id="dot-onpage"></span>On-Page SEO</td><td id="p-onpage">—</td><td id="s-onpage">—</td><td>Titles, Meta, Content</td></tr>
+        <tr><td><span class="status-dot" id="dot-technical"></span>Technical SEO</td><td id="p-technical">—</td><td id="s-technical">—</td><td>Sitemap, Schema, Crawl</td></tr>
+        <tr><td><span class="status-dot" id="dot-seo"></span>SEO Strategy</td><td id="p-seo">—</td><td id="s-seo">—</td><td>Keywords, Content Plan</td></tr>
+        <tr><td><span class="status-dot" id="dot-offpage"></span>Off-Page SEO</td><td id="p-offpage">—</td><td id="s-offpage">—</td><td>Backlinks, Authority</td></tr>
+        <tr><td><span class="status-dot" id="dot-local"></span>Local SEO</td><td id="p-local">—</td><td id="s-local">—</td><td>GBP, Reviews, NAP</td></tr>
+        <tr><td><span class="status-dot" id="dot-security"></span>Security</td><td id="p-security">—</td><td id="s-security">—</td><td>SQLi, XSS, CSRF, Headers</td></tr>
+        <tr><td><span class="status-dot" id="dot-rank"></span>Ranking Strategy</td><td id="p-rank">—</td><td id="s-rank">—</td><td>Month-by-month plan</td></tr>
+        <tr><td><span class="status-dot" id="dot-monitor"></span>Monitoring</td><td id="p-monitor">—</td><td id="s-monitor">—</td><td>Analytics, Uptime, Alerts</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Built for <strong>Core PHP / Any Website</strong> · Deployment + Performance + SEO + Ranking<br>
+  Created by <strong>Saurabh Kailas Damale</strong> · Full-Stack Developer · April 2026 🚀
+</footer>
+
+<script>
+const KEY = 'php_seo_checklist_v1';
+const SIDS = ['deploy','perf','onpage','technical','seo','offpage','local','security','rank','monitor'];
+
+function loadState(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch{return{};}}
+function saveState(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch{}}
+
+function getItemId(el){
+  const all = Array.from(document.querySelectorAll('.check-item'));
+  return 'i'+all.indexOf(el);
+}
+
+function tog(el){
+  el.classList.toggle('checked');
+  const s=loadState();
+  s[getItemId(el)]=el.classList.contains('checked');
+  saveState(s);
+  updateAll();
+}
+
+function togDetail(e,btn){
+  e.stopPropagation();
+  const ci=btn.closest('.check-item');
+  const panel=ci.querySelector('.detail-panel');
+  if(!panel)return;
+  const wasOpen=panel.classList.contains('open');
+  ci.closest('.section-body').querySelectorAll('.detail-panel.open').forEach(p=>{
+    p.classList.remove('open');
+    const b=p.closest('.check-item').querySelector('.info-btn');
+    if(b)b.classList.remove('open');
+  });
+  if(!wasOpen){panel.classList.add('open');btn.classList.add('open');}
+}
+
+function toggleSec(hd){
+  hd.closest('.section').classList.toggle('open');
+}
+
+function updateAll(){
+  const all=document.querySelectorAll('.check-item');
+  const done=document.querySelectorAll('.check-item.checked');
+  const pct=all.length?Math.round(done.length/all.length*100):0;
+  document.getElementById('pFill').style.width=pct+'%';
+  document.getElementById('pText').textContent=done.length+' / '+all.length+' ('+pct+'%)';
+
+  SIDS.forEach(id=>{
+    const sec=document.querySelector('[data-sid="'+id+'"]');
+    if(!sec)return;
+    const items=sec.querySelectorAll('.check-item');
+    const chkd=sec.querySelectorAll('.check-item.checked');
+    const t=items.length,d=chkd.length;
+    const badge=document.getElementById('badge-'+id);
+    if(badge){badge.textContent=d+' / '+t;badge.className='s-badge'+(d===t&&t>0?' done':'');}
+    const dot=document.getElementById('dot-'+id);
+    const prog=document.getElementById('p-'+id);
+    const stat=document.getElementById('s-'+id);
+    if(dot){dot.className='status-dot'+(d===t&&t>0?' done':d>0?' partial':'');}
+    if(prog)prog.textContent=d+' / '+t;
+    if(stat){
+      if(d===0)stat.textContent='Not started';
+      else if(d===t)stat.textContent='✅ Complete';
+      else stat.textContent='🔄 In progress ('+Math.round(d/t*100)+'%)';
+    }
+  });
+}
+
+function resetAll(){
+  if(!confirm('Reset all checkboxes?'))return;
+  document.querySelectorAll('.check-item.checked').forEach(el=>el.classList.remove('checked'));
+  saveState({});
+  updateAll();
+}
+
+// Restore state
+(function(){
+  const s=loadState();
+  const all=Array.from(document.querySelectorAll('.check-item'));
+  all.forEach((el,i)=>{if(s['i'+i])el.classList.add('checked');});
+  // Open first section by default
+  const first=document.querySelector('.section');
+  if(first)first.classList.add('open');
+  updateAll();
+})();
+</script>
+</body>
+</html>
